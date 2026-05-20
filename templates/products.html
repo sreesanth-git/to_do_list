@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Products | Peedhambaram{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+    <div class="container">
+        <p class="eyebrow">{% if active_category %}{{ active_category.name }}{% else %}Complete Collection{% endif %}</p>
+        <h1>Herbal care made beautifully simple</h1>
+    </div>
+</section>
+
+<section class="section container catalog-layout">
+    <aside class="filter-panel">
+        <h2>Shop by Category</h2>
+        <a class="{% if not active_category %}active{% endif %}" href="{% url 'products' %}">All Products</a>
+        {% for category in nav_categories %}
+            <a class="{% if active_category.slug == category.slug %}active{% endif %}" href="{% url 'category_products' category.slug %}">{{ category.name }}</a>
+        {% endfor %}
+    </aside>
+    <div>
+        <form class="search-bar" method="get" action="{% url 'products' %}">
+            <input type="search" name="q" value="{{ query }}" placeholder="Search hair oil, serum, cream...">
+            <button class="btn primary" type="submit">Search</button>
+        </form>
+        <div class="product-grid">
+            {% for product in products %}
+                {% include 'partials/product_card.html' %}
+            {% empty %}
+                <div class="empty-state"><h2>No products found</h2><p>Try a different search or category.</p></div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

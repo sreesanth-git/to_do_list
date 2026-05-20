@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Order Success | Peedhambaram{% endblock %}
+{% block content %}
+<section class="success-page container">
+    <div class="success-panel">
+        <span class="success-mark">✓</span>
+        <p class="eyebrow">Order Confirmed</p>
+        <h1>Thank you, {{ order.full_name }}</h1>
+        <p>Your Peedhambaram order #{{ order.id }} has been saved successfully. We will contact you at {{ order.phone }} for delivery updates.</p>
+        <strong>Total Paid: ₹{{ order.total_amount|floatformat:0 }}</strong>
+        <a class="btn primary" href="{% url 'products' %}">Continue Shopping</a>
+    </div>
+</section>
+{% endblock %}

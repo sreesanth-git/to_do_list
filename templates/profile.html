@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Profile | Peedhambaram{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+    <div class="container">
+        <p class="eyebrow">My Account</p>
+        <h1>Hello, {{ user.username }}</h1>
+    </div>
+</section>
+<section class="section container profile-layout">
+    <aside class="summary-panel">
+        <h2>Profile</h2>
+        <p>{{ user.email|default:"No email added" }}</p>
+        <a class="btn ghost full" href="{% url 'logout' %}">Logout</a>
+    </aside>
+    <div class="orders-list">
+        <h2>Order History</h2>
+        {% for order in orders %}
+            <article class="order-card">
+                <div><strong>Order #{{ order.id }}</strong><span>{{ order.created_at|date:"d M Y" }}</span></div>
+                <p>{{ order.city }}, {{ order.state }} - ₹{{ order.total_amount|floatformat:0 }}</p>
+                {% for item in order.items.all %}
+                    <small>{{ item.product_name }} × {{ item.quantity }}</small>
+                {% endfor %}
+            </article>
+        {% empty %}
+            <div class="empty-state"><h2>No orders yet</h2><p>Your herbal care orders will appear here.</p></div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% block title %}Peedhambaram | Natural Care for Every Phase of Life{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="container hero-grid">
+        <div class="hero-copy">
+            <p class="eyebrow">Premium Herbal Wellness</p>
+            <h1>Natural Care for Every Phase of Life</h1>
+            <p>Thoughtfully crafted hair care, skin care, and wellness rituals rooted in herbs, trust, and modern Indian elegance.</p>
+            <div class="hero-actions">
+                <a class="btn primary" href="{% url 'products' %}">Shop Now</a>
+                <a class="btn ghost" href="#featured">Explore Rituals</a>
+            </div>
+        </div>
+        <div class="hero-visual" aria-label="Herbal skincare lifestyle display">
+            <div class="leaf leaf-one"></div>
+            <div class="leaf leaf-two"></div>
+            <div class="bottle-display">
+                <div class="tall-bottle"><span>P</span></div>
+                <div class="cream-jar"><span>Glow</span></div>
+                <div class="serum-bottle"><span>Serum</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="trust-strip">
+    <div class="container trust-grid">
+        <span>Dermatologically thoughtful</span>
+        <span>Small batch freshness</span>
+        <span>Secure checkout</span>
+        <span>India inspired care</span>
+    </div>
+</section>
+
+<section class="section container" id="featured">
+    <div class="section-heading">
+        <p class="eyebrow">Launch Collection</p>
+        <h2>Featured Products</h2>
+        <a href="{% url 'products' %}">View all products</a>
+    </div>
+    <div class="product-grid">
+        {% for product in products %}
+            {% include 'partials/product_card.html' %}
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section benefits-section">
+    <div class="container benefit-grid">
+        <div class="benefit-card"><span>100%</span><h3>Herbal</h3><p>Plant powered care for everyday routines.</p></div>
+        <div class="benefit-card"><span>0%</span><h3>Chemical Free</h3><p>No harsh shortcuts, only gentle formulations.</p></div>
+        <div class="benefit-card"><span>Ayur</span><h3>Ayurvedic Formula</h3><p>Inspired by traditional Indian wellness wisdom.</p></div>
+        <div class="benefit-card"><span>QC</span><h3>Trusted Quality</h3><p>Carefully selected ingredients and clean batches.</p></div>
+    </div>
+</section>
+
+<section class="section container">
+    <div class="offer-grid">
+        <div class="offer-banner"><h3>Free Delivery above ₹999</h3><p>Build your complete herbal care ritual.</p></div>
+        <div class="offer-banner"><h3>Special Launch Offers</h3><p>Introductory pricing on first collections.</p></div>
+        <div class="offer-banner"><h3>Limited Time Herbal Discounts</h3><p>Fresh offers on hair and skin essentials.</p></div>
+    </div>
+</section>
+
+<section class="section testimonials">
+    <div class="container">
+        <div class="section-heading centered">
+            <p class="eyebrow">Customer Love</p>
+            <h2>Rituals people return to</h2>
+        </div>
+        <div class="testimonial-grid">
+            <article><p>“The hair oil feels rich without being heavy. My scalp feels nourished after every use.”</p><strong>Ananya R.</strong></article>
+            <article><p>“Beautiful packaging, gentle texture, and the face cream gives a soft glow.”</p><strong>Meera S.</strong></article>
+            <article><p>“Finally a herbal brand that feels modern, premium, and honest.”</p><strong>Karthik V.</strong></article>
+        </div>
+    </div>
+</section>
+
+<section class="newsletter-section">
+    <div class="container newsletter-panel">
+        <div>
+            <p class="eyebrow">Stay Close</p>
+            <h2>Join the Peedhambaram circle</h2>
+            <p>Get herbal care notes, launch offers, and seasonal self-care reminders.</p>
+        </div>
+        <form method="post" action="{% url 'subscribe_newsletter' %}" class="newsletter-form">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.path }}">
+            {{ newsletter_form.email }}
+            <button class="btn primary" type="submit">Subscribe</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

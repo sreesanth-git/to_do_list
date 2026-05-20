@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.name }} | Peedhambaram{% endblock %}
+{% block content %}
+<section class="section container detail-layout">
+    <div class="detail-gallery">
+        <img class="main-product-image" data-preview-main src="{{ product.image.url }}" alt="{{ product.name }}">
+        <button class="thumb active" data-preview-src="{{ product.image.url }}"><img src="{{ product.image.url }}" alt="{{ product.name }}"></button>
+    </div>
+    <div class="detail-copy">
+        <p class="eyebrow">{{ product.category.name }}</p>
+        <h1>{{ product.name }}</h1>
+        {% if product.offer_text %}<span class="badge inline">{{ product.offer_text }}</span>{% endif %}
+        <p class="detail-description">{{ product.description }}</p>
+        <strong class="detail-price">₹{{ product.price|floatformat:0 }}</strong>
+        <form method="post" action="{% url 'add_to_cart' product.id %}" class="detail-form">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{% url 'cart' %}">
+            <button class="btn primary" type="submit">Add to Cart</button>
+        </form>
+        <div class="detail-tabs">
+            <section><h2>Benefits</h2><p>{{ product.benefits }}</p></section>
+            <section><h2>Ingredients</h2><p>{{ product.ingredients }}</p></section>
+            <section><h2>How to Use</h2><p>{{ product.usage_instructions }}</p></section>
+        </div>
+    </div>
+</section>
+
+{% if related_products %}
+<section class="section container">
+    <div class="section-heading">
+        <h2>Pair it with</h2>
+    </div>
+    <div class="product-grid small-grid">
+        {% for product in related_products %}
+            {% include 'partials/product_card.html' %}
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}

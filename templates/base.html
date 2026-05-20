@@ -1,0 +1,86 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Peedhambaram | Herbal Wellness{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar container">
+            <a class="brand" href="{% url 'home' %}">
+                <span class="brand-mark">P</span>
+                <span>Peedhambaram</span>
+            </a>
+            <button class="nav-toggle" aria-label="Open navigation" data-nav-toggle>
+                <span></span><span></span><span></span>
+            </button>
+            <div class="nav-links" data-nav-menu>
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'products' %}">Products</a>
+                {% for category in nav_categories %}
+                    <a href="{% url 'category_products' category.slug %}">{{ category.name }}</a>
+                {% endfor %}
+                {% if user.is_authenticated %}
+                    <a href="{% url 'profile' %}">Profile</a>
+                    <a href="{% url 'logout' %}">Logout</a>
+                {% else %}
+                    <a href="{% url 'login' %}">Login</a>
+                {% endif %}
+                <a class="cart-link" href="{% url 'cart' %}">Cart <span>{{ cart_item_count }}</span></a>
+            </div>
+        </nav>
+    </header>
+
+    {% if messages %}
+        <div class="messages container">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div>
+                <a class="brand footer-brand" href="{% url 'home' %}">
+                    <span class="brand-mark">P</span>
+                    <span>Peedhambaram</span>
+                </a>
+                <p>Premium herbal self-care inspired by Ayurvedic wisdom and made for modern daily rituals.</p>
+            </div>
+            <div>
+                <h3>Quick Links</h3>
+                <a href="{% url 'products' %}">Shop Products</a>
+                <a href="{% url 'cart' %}">Cart</a>
+                <a href="{% url 'profile' %}">My Account</a>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <p>support@peedhambaram.com</p>
+                <p>+91 98765 43210</p>
+                <p>Chennai, Tamil Nadu</p>
+            </div>
+            <div>
+                <h3>Social</h3>
+                <div class="socials">
+                    <a href="#" aria-label="Instagram">Ig</a>
+                    <a href="#" aria-label="Facebook">Fb</a>
+                    <a href="#" aria-label="YouTube">Yt</a>
+                </div>
+            </div>
+        </div>
+        <p class="copyright">© 2026 Peedhambaram. Crafted for natural care.</p>
+    </footer>
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>

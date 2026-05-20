@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Search | Peedhambaram{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+    <div class="container">
+        <p class="eyebrow">Search Results</p>
+        <h1>{% if query %}Results for “{{ query }}”{% else %}Search Peedhambaram{% endif %}</h1>
+    </div>
+</section>
+<section class="section container">
+    <form class="search-bar wide" method="get" action="{% url 'search_results' %}">
+        <input type="search" name="q" value="{{ query }}" placeholder="Search products...">
+        <button class="btn primary" type="submit">Search</button>
+    </form>
+    <div class="product-grid">
+        {% for product in results %}
+            {% include 'partials/product_card.html' %}
+        {% empty %}
+            <div class="empty-state"><h2>No matches yet</h2><p>Try searching for hair, face, oil, serum, or cream.</p></div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

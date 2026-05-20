@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Cart | Peedhambaram{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+    <div class="container">
+        <p class="eyebrow">Your Ritual Basket</p>
+        <h1>Cart</h1>
+    </div>
+</section>
+<section class="section container cart-layout">
+    <div class="cart-items">
+        {% for item in items %}
+            <article class="cart-item">
+                <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+                <div>
+                    <h2>{{ item.product.name }}</h2>
+                    <p>₹{{ item.product.price|floatformat:0 }} each</p>
+                    <form method="post" action="{% url 'update_cart' item.id %}" class="quantity-form">
+                        {% csrf_token %}
+                        <button type="button" data-qty-minus>-</button>
+                        <input type="number" name="quantity" min="1" max="{{ item.product.stock }}" value="{{ item.quantity }}">
+                        <button type="button" data-qty-plus>+</button>
+                        <button class="btn small" type="submit">Update</button>
+                    </form>
+                </div>
+                <div class="cart-total">
+                    <strong>₹{{ item.total_price|floatformat:0 }}</strong>
+                    <form method="post" action="{% url 'remove_from_cart' item.id %}">
+                        {% csrf_token %}
+                        <button class="text-button" type="submit">Remove</button>
+                    </form>
+                </div>
+            </article>
+        {% empty %}
+            <div class="empty-state"><h2>Your cart is empty</h2><p>Add a herbal care essential to begin.</p><a class="btn primary" href="{% url 'products' %}">Shop Products</a></div>
+        {% endfor %}
+    </div>
+    <aside class="summary-panel">
+        <h2>Order Summary</h2>
+        <div><span>Items</span><strong>{{ cart.total_items }}</strong></div>
+        <div><span>Subtotal</span><strong>₹{{ cart.subtotal|floatformat:0 }}</strong></div>
+        <p>Free delivery on orders above ₹999.</p>
+        {% if items %}<a class="btn primary full" href="{% url 'checkout' %}">Proceed to Checkout</a>{% endif %}
+    </aside>
+</section>
+{% endblock %}

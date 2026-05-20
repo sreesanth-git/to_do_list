@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Checkout | Peedhambaram{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+    <div class="container">
+        <p class="eyebrow">Secure Checkout</p>
+        <h1>Delivery Details</h1>
+    </div>
+</section>
+<section class="section container checkout-layout">
+    <form method="post" class="form-card">
+        {% csrf_token %}
+        {% for field in form %}
+            <label>{{ field.label }}{{ field }}{% if field.errors %}<span>{{ field.errors|striptags }}</span>{% endif %}</label>
+        {% endfor %}
+        <button class="btn primary full" type="submit">Place Order</button>
+    </form>
+    <aside class="summary-panel">
+        <h2>Your Order</h2>
+        {% for item in items %}
+            <div><span>{{ item.product.name }} × {{ item.quantity }}</span><strong>₹{{ item.total_price|floatformat:0 }}</strong></div>
+        {% endfor %}
+        <div class="grand-total"><span>Total</span><strong>₹{{ cart.subtotal|floatformat:0 }}</strong></div>
+    </aside>
+</section>
+{% endblock %}
