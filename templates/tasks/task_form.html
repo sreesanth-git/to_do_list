@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} | TO DO LIST{% endblock %}
+{% block content %}
+<section class="form-page">
+    <div class="form-shell glass-panel">
+        <div>
+            <span class="eyebrow">Workspace</span>
+            <h1>{{ title }}</h1>
+            <p class="muted">Keep it short, specific, and easy to act on.</p>
+        </div>
+        <form method="post" enctype="multipart/form-data" class="form-card">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="button-row">
+                <button class="primary-button">Save</button>
+                <a class="ghost-button" href="{% url 'dashboard' %}">Cancel</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

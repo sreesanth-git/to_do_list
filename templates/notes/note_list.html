@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Notes | TO DO LIST{% endblock %}
+{% block content %}
+<section class="page-stack">
+    <div class="section-head"><div><span class="eyebrow">Sticky wall</span><h1>Notes</h1></div></div>
+    <form method="post" action="{% url 'note_create' %}" class="filter-bar">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="primary-button">Add note</button>
+    </form>
+    <div class="note-grid">
+        {% for note in notes %}
+            <article class="note" style="--note-color: {{ note.color }}">
+                <h3>{{ note.title }}</h3>
+                <p>{{ note.body }}</p>
+                <div class="button-row">
+                    <a href="{% url 'note_update' note.id %}">Edit</a>
+                    <form method="post" action="{% url 'note_delete' note.id %}">{% csrf_token %}<button>Delete</button></form>
+                </div>
+            </article>
+        {% empty %}
+            <p class="empty">No notes yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

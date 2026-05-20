@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Profile | TO DO LIST{% endblock %}
+{% block content %}
+<section class="page-stack">
+    <div class="section-head"><div><span class="eyebrow">Personal settings</span><h1>Profile</h1></div></div>
+    <div class="profile-grid">
+        <section class="panel">
+            <div class="profile-card">
+                {% if profile.avatar %}<img src="{{ profile.avatar.url }}" alt="{{ user.username }}">{% else %}<div class="avatar-fallback">{{ user.username|first|upper }}</div>{% endif %}
+                <div><h2>{{ user.first_name|default:user.username }}</h2><p>{{ profile.bio|default:"Design your day your way." }}</p></div>
+            </div>
+            <form method="post" enctype="multipart/form-data" class="form-card">
+                {% csrf_token %}
+                <input type="hidden" name="form_kind" value="profile">
+                {{ user_form.as_p }}
+                {{ profile_form.as_p }}
+                <button class="primary-button">Save profile</button>
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2>Hobbies</h2>
+            <form method="post" action="{% url 'hobby_create' %}" class="compact-form">{% csrf_token %}{{ hobby_form.as_p }}<button class="primary-button">Add</button></form>
+            <div class="chip-cloud">{% for hobby in hobbies %}<span style="--chip: {{ hobby.color }}">{{ hobby.name }}</span>{% endfor %}</div>
+        </section>
+
+        <section class="panel">
+            <h2>Favorite persons</h2>
+            <form method="post" enctype="multipart/form-data" action="{% url 'person_create' %}" class="compact-form">{% csrf_token %}{{ person_form.as_p }}<button class="primary-button">Add person</button></form>
+            <div class="mini-list">{% for person in people %}<div><strong>{{ person.name }}</strong><span>{{ person.relationship }} - {{ person.days_until_birthday }} days</span></div>{% endfor %}</div>
+        </section>
+
+        <section class="panel">
+            <h2>Special days</h2>
+            <form method="post" action="{% url 'special_day_create' %}" class="compact-form">{% csrf_token %}{{ special_day_form.as_p }}<button class="primary-button">Add date</button></form>
+            <div class="mini-list">{% for day in special_days %}<div><strong>{{ day.title }}</strong><span>{{ day.get_event_type_display }} - {{ day.countdown }} days</span></div>{% endfor %}</div>
+        </section>
+    </div>
+</section>
+{% endblock %}

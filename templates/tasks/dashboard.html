@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | TO DO LIST{% endblock %}
+{% block content %}
+<section class="dashboard-grid">
+    <div class="hero-panel glass-panel">
+        <div>
+            <span class="eyebrow">Productivity dashboard</span>
+            <h1>{{ greeting }}</h1>
+            <p>{{ quote }}</p>
+        </div>
+        <div class="hero-stats">
+            <div><strong>{{ pending_count }}</strong><span>Pending</span></div>
+            <div><strong>{{ completed_count }}</strong><span>Done</span></div>
+            <div><strong>{{ week_progress }}%</strong><span>This week</span></div>
+        </div>
+    </div>
+
+    <aside class="widget pomodoro glass-panel">
+        <span class="eyebrow">Pomodoro</span>
+        <div class="timer" data-timer>25:00</div>
+        <div class="button-row">
+            <button class="primary-button" data-timer-start>Start</button>
+            <button class="ghost-button" data-timer-reset>Reset</button>
+        </div>
+    </aside>
+
+    <section class="panel wide">
+        <div class="section-head">
+            <div><span class="eyebrow">7 day calendar</span><h2>This week</h2></div>
+            <a class="ghost-button" href="{% url 'event_create' %}">Add event</a>
+        </div>
+        <div class="week-strip">
+            {% for day in weekly_days %}
+                <a class="day-card {% if day.is_today %}today{% endif %}" href="{% url 'task_create' %}?date={{ day.date|date:'Y-m-d' }}">
+                    <span>{{ day.date|date:"D" }}</span>
+                    <strong>{{ day.date|date:"d" }}</strong>
+                    {% for item in day.items %}
+                        <small>{{ item.title }}</small>
+                    {% empty %}
+                        <small>Open space</small>
+                    {% endfor %}
+                </a>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="section-head"><h2>Today</h2><a href="{% url 'task_list' %}">View all</a></div>
+        <div class="stack">
+            {% for task in today_tasks %}
+                {% include "partials/task_card.html" %}
+            {% empty %}
+                <p class="empty">No tasks for today. Add one from the calendar.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="section-head"><h2>Upcoming reminders</h2></div>
+        <div class="mini-list">
+            {% for reminder in upcoming_reminders %}
+                <div><strong>{{ reminder.title }}</strong><span>{{ reminder.remind_at|date:"M d, h:i A" }}</span></div>
+            {% empty %}
+                <p class="empty">No reminders waiting.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="panel wide">
+        <div class="section-head"><h2>Weekly progress</h2><span>{{ week_progress }}%</span></div>
+        <div class="progress"><span style="width: {{ week_progress }}%"></span></div>
+        <div class="stats-grid">
+            <div><strong>{{ total_count }}</strong><span>Total tasks</span></div>
+            <div><strong>{{ completed_count }}</strong><span>Completed</span></div>
+            <div><strong>{{ pending_count }}</strong><span>Still open</span></div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="section-head"><h2>Sticky notes</h2><a href="{% url 'note_list' %}">Open</a></div>
+        <div class="note-grid small">
+            {% for note in notes %}
+                <article class="note" style="--note-color: {{ note.color }}"><h3>{{ note.title }}</h3><p>{{ note.body|truncatechars:90 }}</p></article>
+            {% empty %}
+                <p class="empty">Capture a quick thought.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="section-head"><h2>Special days</h2></div>
+        <div class="mini-list">
+            {% for day in special_days %}
+                <div><strong>{{ day.title }}</strong><span>{{ day.countdown }} days</span></div>
+            {% empty %}
+                <p class="empty">Add birthdays and important dates in profile.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="panel wide">
+        <div class="section-head"><h2>Hobbies and favorite people</h2></div>
+        <div class="chip-cloud">
+            {% for hobby in hobbies %}<span style="--chip: {{ hobby.color }}">{{ hobby.name }}</span>{% endfor %}
+            {% for person in favorite_birthdays %}<span>{{ person.name }} birthday in {{ person.days_until_birthday }} days</span>{% endfor %}
+        </div>
+    </section>
+</section>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Login | TO DO LIST{% endblock %}
+{% block content %}
+<section class="auth-screen">
+    <div class="auth-panel glass-panel">
+        <div class="auth-copy">
+            <span class="eyebrow">Welcome back</span>
+            <h1>Plan your day with calm focus.</h1>
+            <p>Login to see your tasks, notes, reminders, calendar, and personal productivity dashboard.</p>
+        </div>
+        <form method="post" class="form-card">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="primary-button full">Login</button>
+            <p class="muted center">New here? <a href="{% url 'signup' %}">Create an account</a></p>
+        </form>
+    </div>
+</section>
+{% endblock %}

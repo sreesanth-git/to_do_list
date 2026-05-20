@@ -1,29 +1,55 @@
-# Peedhambaram
+# TO DO LIST - Django Productivity App
 
-Premium herbal wellness ecommerce website built with Python Django, HTML, CSS, and JavaScript.
+A modern Django to-do application with authentication, tasks, reminders, notes, weekly calendar, profile settings, hobbies, special days, favorite people, dark mode, Pomodoro timer, and completion confetti.
 
-## Features
+## Tech Stack
 
-- Home, product listing, product detail, search, category filtering
-- Cart, quantity update, checkout, order success
-- User registration, login, logout, profile, order history
-- Newsletter subscription
-- Customized Django admin
-- Seed command for categories, products, offers, and demo images
-- Pure CSS responsive design with no Bootstrap
+- Python Django
+- SQLite
+- HTML templates
+- CSS
+- Vanilla JavaScript
+- Pillow for image uploads
 
 ## Local Setup
 
+1. Install dependencies:
+
 ```bash
-python -m pip install -r requirements.txt
+pip install -r requirements.txt
+```
+
+2. Apply migrations:
+
+```bash
 python manage.py migrate
+```
+
+3. Create an admin user:
+
+```bash
 python manage.py createsuperuser
-python manage.py seed_data
+```
+
+4. Run the development server:
+
+```bash
 python manage.py runserver
 ```
 
-Open:
+5. Open the app:
 
 ```text
 http://127.0.0.1:8000/
 ```
+
+## Main Apps
+
+- `accounts` - signup, login, logout
+- `tasks` - dashboard, task CRUD, task filters, completion, overdue highlighting
+- `reminders` - manual reminders and task reminder popup support
+- `calendar_app` - calendar events
+- `profiles` - avatar, theme, hobbies, favorite persons, special days
+- `notes` - sticky-note style notes
+
+Uploaded files are stored in `media/`. Static assets live in `static/`.
